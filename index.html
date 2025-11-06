@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chắt Chiu Online - Cashback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .credit {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 72px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-label {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            background: white;
+            color: #666;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
+        button {
+            padding: 18px 40px;
+            background: white;
+            color: #a855f7;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .order-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .order-details {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .highlight-yellow {
+            color: #fbbf24;
+            font-weight: 800;
+        }
+
+        .highlight-cyan {
+            color: #22d3ee;
+            font-weight: 800;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .credit {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .logo {
+                font-size: 36px;
+                margin-bottom: 15px;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .header {
+                margin-bottom: 25px;
+            }
+
+            .input-section {
+                padding: 25px 15px;
+                margin-bottom: 20px;
+            }
+
+            .input-label {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            input[type="text"] {
+                padding: 15px 18px;
+                font-size: 14px;
+            }
+
+            button {
+                width: 100%;
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+
+            .order-info {
+                padding: 25px 15px;
+            }
+
+            .order-title {
+                font-size: 16px;
+                margin-bottom: 12px;
+            }
+
+            .order-details {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .input-label {
+                font-size: 15px;
+            }
+
+            .order-details {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="credit">Copy of Thân Công Huy</div>
+        
+        <div class="header">
+            <h1 class="logo">CHẮT CHIU. ONLINE</h1>
+            <p class="subtitle">Nhận lại tiền cashback từ mỗi đơn hàng online bạn mua. Đơn giản, minh bạch, tiết kiệm</p>
+            <p class="description">Thay vì mua và không nhận được gì, giờ đây bạn sẽ thu về một khoản nhỏ để dành dùm - đúng như tên gọi "Chắt Chiu" - tiết kiệm cẩn thận từng chút một, vì tiền rất quý!</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-label">Nhập link sản phẩm, mua hàng để nhận lại 1 phần tiền</div>
+            <div class="input-group">
+                <input type="text" placeholder="Dán link sản phẩm vào đây (Shopee, Lazada, Tiki...)">
+                <button>Tạo link mua</button>
+            </div>
+        </div>
+
+        <div class="order-info">
+            <div class="order-title">Đơn hàng #581034053979309745</div>
+            <div class="order-details">
+                Mua tại <span class="highlight-yellow">tiktok_cps</span> có tổng tiền là <span class="highlight-yellow">173.732 ₫</span> Được cashback: <span class="highlight-cyan">3.312 ₫</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
