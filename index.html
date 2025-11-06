@@ -123,6 +123,10 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
 
+        button:active {
+            transform: translateY(0);
+        }
+
         .order-info {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
@@ -153,6 +157,69 @@
         .highlight-cyan {
             color: #22d3ee;
             font-weight: 800;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #a855f7;
+            margin-bottom: 25px;
+        }
+
+        .modal-button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .modal-button:hover {
+            transform: scale(1.05);
         }
 
         @media (max-width: 768px) {
@@ -222,6 +289,14 @@
                 font-size: 15px;
                 line-height: 1.6;
             }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+
+            .modal-text {
+                font-size: 20px;
+            }
         }
 
         @media (max-width: 480px) {
@@ -244,6 +319,10 @@
             .order-details {
                 font-size: 14px;
             }
+
+            .modal-text {
+                font-size: 18px;
+            }
         }
     </style>
 </head>
@@ -260,8 +339,8 @@
         <div class="input-section">
             <div class="input-label">Nhập link sản phẩm, mua hàng để nhận lại 1 phần tiền</div>
             <div class="input-group">
-                <input type="text" placeholder="Dán link sản phẩm vào đây (Shopee, Lazada, Tiki...)">
-                <button>Tạo link mua</button>
+                <input type="text" id="productLink" placeholder="Dán link sản phẩm vào đây (Shopee, Lazada, Tiki...)">
+                <button id="createLinkBtn">Tạo link mua</button>
             </div>
         </div>
 
@@ -272,5 +351,39 @@
             </div>
         </div>
     </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-text">Web Demo mà nhập cái CC gì mà nhập</div>
+            <button class="modal-button" id="closeModal">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        const createLinkBtn = document.getElementById('createLinkBtn');
+        const modal = document.getElementById('modal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const productLink = document.getElementById('productLink');
+
+        createLinkBtn.addEventListener('click', function() {
+            modal.classList.add('show');
+        });
+
+        closeModalBtn.addEventListener('click', function() {
+            modal.classList.remove('show');
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+        productLink.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                modal.classList.add('show');
+            }
+        });
+    </script>
 </body>
 </html>
